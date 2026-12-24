@@ -58,16 +58,19 @@
         const text = (el.getAttribute('data-name') || el.textContent.trim() || NAME).toUpperCase();
         const measured = measureGlyphs(text, el);
 
+        const em = parseFloat(getComputedStyle(el).fontSize) || 16;
+
+        // em units keep the glyphs spaced correctly when the font size is responsive
         el.textContent = '';
-        el.style.width = measured.size.width + 'px';
-        el.style.height = measured.size.height + 'px';
+        el.style.width = measured.size.width / em + 'em';
+        el.style.height = measured.size.height / em + 'em';
 
         measured.glyphs.forEach(function (glyph, i) {
             const span = document.createElement('span');
             const isSpace = glyph.ch === ' ';
             span.className = isSpace ? 'name-mark__char name-mark__char--space' : 'name-mark__char';
             span.style.setProperty('--i', String(i));
-            span.style.left = glyph.x + 'px';
+            span.style.left = glyph.x / em + 'em';
             span.textContent = isSpace ? '\u00a0' : glyph.ch;
             span.setAttribute('aria-hidden', 'true');
             el.appendChild(span);

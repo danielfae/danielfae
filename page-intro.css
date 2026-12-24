@@ -1,0 +1,120 @@
+/* Drafting-sheet loader: the layout is drawn as a wireframe, then each frame opens onto the page.
+   html[data-intro="play"] is set in <head>, so the sheet covers the first paint. */
+.intro {
+    display: none;
+}
+
+html[data-intro="play"] .intro {
+    --intro-ground: #f4f1ea;
+    --intro-ink: #1a1c1e;
+    --intro-copper: #b87333;
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 9000; /* below the paper grain, so the sheet keeps its texture */
+    cursor: pointer;
+    background: var(--intro-ground);
+    /* Failsafe: uncover the page even if the script never runs */
+    animation: intro-out 0.3s ease-out 4s forwards;
+}
+
+html[data-intro="play"] .intro.is-live {
+    background: none;
+    animation: none;
+}
+
+html[data-intro="play"] .intro.is-leaving {
+    opacity: 0;
+    transition: opacity 0.2s ease-out;
+}
+
+.intro svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+}
+
+.intro-ground,
+.intro-wire {
+    animation: intro-out 0.4s ease-out both;
+    animation-delay: var(--out, 0s);
+}
+
+@keyframes intro-out {
+    to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
+.intro-paper { fill: var(--intro-ground); }
+.intro-grid-line { fill: none; stroke: rgba(26, 28, 30, 0.045); }
+
+.intro-col {
+    fill: rgba(184, 115, 51, 0.07);
+    stroke: rgba(184, 115, 51, 0.26);
+    transform-box: fill-box;
+    transform-origin: top;
+    animation: intro-col 0.75s cubic-bezier(0.65, 0, 0.35, 1) both;
+    animation-delay: var(--at);
+}
+
+@keyframes intro-col {
+    from { transform: scaleY(0); }
+}
+
+.intro-margin {
+    fill: none;
+    stroke: rgba(26, 28, 30, 0.35);
+    stroke-dasharray: 3 4;
+    animation: intro-in 0.35s ease-out 0.35s both;
+}
+
+.intro-hole {
+    fill: #000;
+    animation: intro-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--at);
+}
+
+@keyframes intro-in {
+    from { opacity: 0; }
+}
+
+.intro-wire { stroke: var(--intro-ink); }
+.intro-wire.is-media { stroke: var(--intro-copper); }
+
+.intro-draw {
+    fill: none;
+    stroke-dasharray: 1;
+    animation: intro-draw 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--at);
+}
+
+.intro-diagonal { stroke-opacity: 0.5; }
+
+@keyframes intro-draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+}
+
+.intro-label {
+    position: absolute;
+    padding: 0 5px;
+    background: var(--intro-ink);
+    color: var(--intro-ground);
+    font: 400 10px/15px 'Space Mono', monospace;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform: translateY(-100%);
+    animation:
+        intro-label 0.25s ease-out var(--at) both,
+        intro-out 0.3s ease-out var(--out) forwards;
+}
+
+.intro-label.is-media { background: #8a5220; }
+
+@keyframes intro-label {
+    from { opacity: 0; transform: translateY(calc(-100% + 4px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-intro="play"] .intro { display: none; }
+}

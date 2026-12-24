@@ -26,6 +26,7 @@
     <link rel="preload" href="assets/fonts/outfit-300-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/fonts/fonts.css">
     <link rel="stylesheet" href="name-mark.css">
+    <link rel="stylesheet" href="page-intro.css">
     <style>
         :root {
             --vellum-base: #f4f1ea;
@@ -52,9 +53,18 @@
             background-color: var(--vellum-base);
             color: var(--ink-deep);
             font-family: 'Outfit', sans-serif;
-            min-height: 100vh;
             line-height: 1.6;
-            overflow-x: hidden;
+            overflow-x: clip;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--copper-accent);
+            outline-offset: 3px;
         }
 
         .vellum-texture {
@@ -76,467 +86,6 @@
             background-size: 300px 300px;
         }
 
-        .container {
-            max-width: 1080px;
-            margin: 0 auto;
-            padding: 3rem 2rem 5rem;
-            position: relative;
-        }
-
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--ink-faded);
-            text-decoration: none;
-            font-family: 'Space Mono', monospace;
-            font-size: 0.75rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            margin-bottom: 2rem;
-            transition: color 0.2s;
-        }
-
-        .back-link:hover {
-            color: var(--ink-deep);
-        }
-
-        .back-link::before {
-            content: '◀';
-            font-size: 0.6rem;
-        }
-
-        .projects-shell {
-            background: linear-gradient(135deg, var(--vellum-highlight) 0%, var(--vellum-base) 100%);
-            border: 1px solid var(--etched-line);
-        }
-
-        .top-border {
-            height: 3px;
-            background: var(--ink-deep);
-        }
-
-        .page-header {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 2.5rem;
-            padding: 3rem 3rem 2.25rem;
-            border-bottom: 1px solid var(--etched-line);
-        }
-
-        .page-header h1 {
-            font-size: clamp(2rem, 5vw, 2.75rem);
-            font-weight: 800;
-            letter-spacing: -0.03em;
-        }
-
-        .mono {
-            font-family: 'Space Mono', monospace;
-            font-size: 0.8rem;
-            color: var(--hazard-amber);
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-        }
-
-        .page-lede {
-            color: var(--ink-faded);
-            font-size: 1.05rem;
-            max-width: 36ch;
-            font-weight: 300;
-            text-align: right;
-            margin: 0 0 0.35em;
-            flex: 1 1 16rem;
-        }
-
-        .favicon-carousel {
-            position: relative;
-        }
-
-        .favicon-carousel__nudge {
-            display: none;
-        }
-
-        .favicon-list {
-            display: grid;
-            grid-template-columns: repeat(6, minmax(0, 1fr));
-            gap: 0.75rem;
-            padding: 1.5rem 3rem 2rem;
-            border-bottom: 1px solid var(--etched-line);
-            list-style: none;
-        }
-
-        .favicon-card {
-            aspect-ratio: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 18%;
-            background: var(--vellum-highlight);
-            border: 1px solid var(--etched-line);
-            text-decoration: none;
-            transition: transform 0.25s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.25s ease, border-color 0.2s ease;
-        }
-
-        .favicon-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            display: block;
-        }
-
-        .favicon-card:hover,
-        .favicon-card:focus-visible {
-            transform: translateY(-3px);
-            border-color: var(--ink-deep);
-            box-shadow: 0 8px 20px rgba(26, 28, 30, 0.08);
-            outline: none;
-        }
-
-        .favicon-card.is-active {
-            border-color: var(--ink-deep);
-            box-shadow: inset 0 -3px 0 var(--hazard-amber);
-        }
-
-        .favicon-card--dark {
-            background: #111113;
-            border-color: rgba(26, 28, 30, 0.35);
-        }
-
-        .project-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-        }
-
-        .project-block {
-            display: none;
-            padding: 2.5rem 3rem;
-        }
-
-        .project-block.is-active {
-            display: block;
-        }
-
-        .favicon-list li[hidden],
-        .project-block[hidden] {
-            display: none !important;
-        }
-
-        .project-shot {
-            display: block;
-            overflow: hidden;
-            border: 1px solid var(--etched-line);
-            background: #111;
-            margin-bottom: 1.25rem;
-        }
-
-        .project-shot img {
-            display: block;
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            object-fit: cover;
-            object-position: top center;
-        }
-
-        .project-shot--cycle {
-            position: relative;
-        }
-
-        .project-shot--cycle img {
-            transition: opacity 0.7s ease;
-        }
-
-        .project-shot--cycle img.is-on {
-            opacity: 1;
-        }
-
-        .project-shot--cycle img:not(.is-on) {
-            opacity: 0;
-        }
-
-        .project-shot--cycle img + img {
-            position: absolute;
-            inset: 0;
-            height: 100%;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .project-shot--cycle img {
-                transition: none;
-            }
-
-            .favicon-list {
-                will-change: auto;
-            }
-        }
-
-        .project-meta {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .project-meta img {
-            width: 28px;
-            height: 28px;
-            object-fit: contain;
-            flex-shrink: 0;
-        }
-
-        .project-link {
-            font-family: 'Space Mono', monospace;
-            font-size: 0.78rem;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: var(--ink-deep);
-            text-decoration: none;
-            border-bottom: 1px solid transparent;
-            transition: color 0.2s ease, border-color 0.2s ease;
-        }
-
-        .project-link:hover {
-            color: var(--copper-accent);
-            border-bottom-color: var(--copper-accent);
-        }
-
-        .project-copy {
-            color: var(--ink-faded);
-            font-size: 1.02rem;
-            font-weight: 300;
-        }
-
-        footer {
-            margin-top: 2.5rem;
-            display: flex;
-            justify-content: space-between;
-            gap: 1.5rem;
-            color: var(--ink-faded);
-            font-family: 'Space Mono', monospace;
-            font-size: 0.7rem;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-        }
-
-        @media (max-width: 1024px) {
-            .container {
-                padding: 2rem 1.25rem 3.5rem;
-            }
-
-            .page-header,
-            .favicon-list,
-            .project-block {
-                padding-left: 1.25rem;
-                padding-right: 1.25rem;
-            }
-
-            .page-header {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.35rem;
-                padding: 1.05rem 1.25rem 0.75rem;
-                min-height: 0;
-            }
-
-            .page-header-titles {
-                display: flex;
-                flex-direction: row;
-                align-items: baseline;
-                justify-content: space-between;
-                gap: 1rem;
-                width: 100%;
-            }
-
-            .page-header-titles .mono {
-                margin: 0;
-            }
-
-            .page-header h1 {
-                font-size: 1.7rem;
-                line-height: 1.05;
-                margin: 0;
-                text-align: right;
-            }
-
-            .page-lede {
-                text-align: left;
-                max-width: none;
-                margin: 0;
-                flex: none;
-                font-size: 0.92rem;
-                line-height: 1.4;
-            }
-
-            .page-lede br {
-                display: none;
-            }
-
-            .back-link {
-                margin-bottom: 0.9rem;
-            }
-
-            .favicon-carousel {
-                position: sticky;
-                top: 0;
-                z-index: 3;
-                overflow: hidden;
-                background: linear-gradient(135deg, var(--vellum-highlight) 0%, var(--vellum-base) 100%);
-                border-bottom: 1px solid var(--etched-line);
-                touch-action: pan-y;
-            }
-
-            .favicon-carousel__nudge {
-                display: block;
-                position: absolute;
-                top: 0;
-                bottom: 0;
-                width: 4.5rem;
-                z-index: 4;
-                border: 0;
-                padding: 0;
-                appearance: none;
-                -webkit-appearance: none;
-                background: transparent;
-            }
-
-            .favicon-carousel__nudge--prev {
-                left: 0;
-                cursor: w-resize;
-                background: linear-gradient(90deg, rgba(244, 241, 234, 0.92) 0%, rgba(244, 241, 234, 0) 100%);
-                opacity: 0;
-                transition: opacity 0.28s ease;
-            }
-
-            .favicon-carousel__nudge--next {
-                right: 0;
-                cursor: e-resize;
-                background: linear-gradient(270deg, rgba(244, 241, 234, 0.92) 0%, rgba(244, 241, 234, 0) 100%);
-                opacity: 0;
-                transition: opacity 0.28s ease;
-            }
-
-            .favicon-carousel:hover .favicon-carousel__nudge--prev,
-            .favicon-carousel:hover .favicon-carousel__nudge--next {
-                opacity: 1;
-            }
-
-            .favicon-list {
-                display: flex;
-                gap: 0.75rem;
-                width: max-content;
-                padding: 0.85rem 1.25rem 0.95rem;
-                border-bottom: none;
-                will-change: transform;
-            }
-
-            .favicon-list li {
-                flex: 0 0 143px;
-                width: 143px;
-            }
-
-            .project-block,
-            .project-block.is-active {
-                display: block;
-                padding-top: 1.75rem;
-                padding-bottom: 1.75rem;
-                border-bottom: 1px solid var(--etched-line);
-                scroll-margin-top: 13rem;
-            }
-
-            .project-block:last-child {
-                border-bottom: none;
-            }
-
-            .project-shot {
-                display: none;
-            }
-
-            footer {
-                flex-direction: column;
-                text-align: left;
-            }
-        }
-
-        .projects-content {
-            display: none;
-        }
-
-        html.is-unlocked .projects-content {
-            display: block;
-        }
-
-        .lock-panel {
-            padding: 3rem;
-            min-height: 280px;
-        }
-
-        html.is-unlocked .lock-panel {
-            display: none;
-        }
-
-        .lock-panel h2 {
-            font-size: 1.5rem;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            margin: 0.35rem 0 1.5rem;
-        }
-
-        .lock-form {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            align-items: stretch;
-            max-width: 28rem;
-        }
-
-        .lock-form input {
-            flex: 1 1 12rem;
-            min-width: 0;
-            padding: 0.75rem 0.9rem;
-            border: 1px solid var(--etched-line);
-            background: var(--vellum-highlight);
-            color: var(--ink-deep);
-            font-family: 'Outfit', sans-serif;
-            font-size: 1rem;
-        }
-
-        .lock-form input:focus {
-            outline: none;
-            border-color: var(--ink-deep);
-        }
-
-        .lock-form button {
-            padding: 0.75rem 1.25rem;
-            border: 1px solid var(--ink-deep);
-            background: var(--ink-deep);
-            color: var(--vellum-base);
-            font-family: 'Space Mono', monospace;
-            font-size: 0.72rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: background 0.2s ease, color 0.2s ease;
-        }
-
-        .lock-form button:hover {
-            background: var(--copper-accent);
-            border-color: var(--copper-accent);
-        }
-
-        .lock-error {
-            flex-basis: 100%;
-            margin: 0;
-            font-family: 'Space Mono', monospace;
-            font-size: 0.72rem;
-            letter-spacing: 0.04em;
-            color: #8f1717;
-        }
-
-        .lock-error[hidden] {
-            display: none;
-        }
-
         .visually-hidden {
             position: absolute;
             width: 1px;
@@ -549,545 +98,788 @@
             border: 0;
         }
 
-        @media (max-width: 1024px) {
-            .lock-panel {
-                padding: 1.75rem 1.25rem 2.25rem;
+        /* Layout: fixed rail on the left, work on the right */
+        .work {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .rail {
+            position: sticky;
+            top: 0;
+            flex: 0 0 27%;
+            height: 100vh;
+            height: 100svh;
+            padding: 1.75rem 1.5rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .work-main {
+            flex: 1;
+            min-width: 0;
+            padding: 0 0.5rem 1.5rem;
+        }
+
+        /* Rail */
+        .rail-brand {
+            align-self: flex-start;
+            display: flex;
+            flex-direction: column;
+            gap: 0.02em;
+            font-size: clamp(2.4rem, 4.3vw, 4.25rem);
+            color: var(--ink-deep);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .rail-brand:hover {
+            color: var(--copper-accent);
+        }
+
+        .rail-brand .name-mark {
+            align-self: flex-start;
+            font-size: 1em;
+            line-height: 0.95;
+            color: inherit;
+        }
+
+        .rail-intro {
+            margin-top: 1.1rem;
+            color: var(--ink-faded);
+            font-weight: 300;
+            text-wrap: pretty;
+        }
+
+        .rail-intro strong {
+            color: var(--ink-deep);
+            font-weight: 600;
+        }
+
+        .rail-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.25rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            min-height: 2.5rem;
+            padding: 0 1rem;
+            border: 1px solid var(--ink-deep);
+            background: transparent;
+            color: var(--ink-deep);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-decoration: none;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .btn:hover,
+        .btn--solid {
+            background: var(--ink-deep);
+            color: var(--vellum-base);
+        }
+
+        .btn--solid:hover {
+            background: var(--copper-accent);
+            border-color: var(--copper-accent);
+        }
+
+        .rail-foot {
+            display: grid;
+            align-items: end;
+            margin-top: auto;
+            padding-top: 1.5rem;
+        }
+
+        .rail-foot > * {
+            grid-area: 1 / 1;
+            transition: opacity 0.17s linear, visibility 0.17s linear;
+        }
+
+        .rail-links {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.6rem;
+            list-style: none;
+        }
+
+        .rail-links a {
+            color: var(--ink-faded);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .rail-links a:hover {
+            color: var(--copper-accent);
+        }
+
+        .rail-info {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .rail.is-previewing .rail-info {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .rail.is-previewing .rail-links {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .rail-info-copy {
+            color: var(--ink-faded);
+            font-weight: 300;
+            line-height: 1.5;
+            text-wrap: pretty;
+        }
+
+        .rail-info-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--etched-line);
+        }
+
+        .rail-info-mark {
+            width: 44px;
+            height: 44px;
+            padding: 8px;
+            flex-shrink: 0;
+            object-fit: contain;
+            background: #111113;
+        }
+
+        .rail-info-name {
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .rail-info-url {
+            color: var(--ink-faded);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.04em;
+        }
+
+        /* Filters */
+        .filters {
+            position: relative;
+            display: flex;
+            gap: 1.75rem;
+            padding: 0.95rem 0 0.85rem;
+        }
+
+        .filter {
+            min-height: 2.25rem;
+            border: 0;
+            background: none;
+            color: var(--ink-faded);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: color 0.17s linear;
+        }
+
+        .filter:hover,
+        .filter[aria-pressed="true"] {
+            color: var(--ink-deep);
+        }
+
+        .filters-dot {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 6px;
+            height: 6px;
+            margin-top: -3px;
+            background: var(--copper-accent);
+            pointer-events: none;
+        }
+
+        .is-filtering .filters-dot {
+            transition: transform 0.4s cubic-bezier(0.38, 0.02, 0.2, 1);
+        }
+
+        /* Masonry */
+        .grid {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .grid-col {
+            flex: 1 1 0;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .card {
+            --caption: 1.75rem;
+            position: relative;
+            display: block;
+            color: inherit;
+            text-decoration: none;
+            scroll-margin-top: 1rem;
+        }
+
+        .is-filtering .card {
+            animation: card-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes card-in {
+            from { opacity: 0; transform: translateY(10px); }
+        }
+
+        .card-frame {
+            aspect-ratio: var(--ratio);
+        }
+
+        .card-shot {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            border: 1px solid var(--etched-line);
+            background: #111113 padding-box;
+            transition: bottom 0.17s linear;
+        }
+
+        .card-shot img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            transition: opacity 0.45s ease, transform 0.35s ease-out;
+        }
+
+        .card-shot img:not(.is-on) {
+            opacity: 0;
+        }
+
+        .card-caption {
+            position: absolute;
+            inset: auto 0 0;
+            height: var(--caption);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            font-size: 0.92rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.17s linear;
+        }
+
+        .card-name {
+            font-weight: 600;
+        }
+
+        .card-tagline {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--ink-faded);
+            font-weight: 300;
+        }
+
+        .card:hover .card-shot,
+        .card:focus-visible .card-shot {
+            bottom: var(--caption);
+        }
+
+        .card:hover .card-shot img,
+        .card:focus-visible .card-shot img {
+            transform: scale(1.03);
+        }
+
+        .card:hover .card-caption,
+        .card:focus-visible .card-caption {
+            opacity: 1;
+            transition-delay: 0.12s;
+        }
+
+        .work-footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 1.5rem;
+            padding: 2rem 0 0;
+            color: var(--ink-faded);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        /* Without hover the caption and description sit under every shot */
+        @media (max-width: 900px), (hover: none) {
+            .grid,
+            .grid-col {
+                gap: 1.75rem 0.75rem;
+            }
+
+            .card-frame {
+                position: relative;
+            }
+
+            .card:hover .card-shot,
+            .card:focus-visible .card-shot {
+                bottom: 0;
+            }
+
+            .card:hover .card-shot img,
+            .card:focus-visible .card-shot img {
+                transform: none;
+            }
+
+            .card-caption {
+                position: static;
+                height: auto;
+                margin-top: 0.65rem;
+                opacity: 1;
+            }
+
+            .card-tagline {
+                display: none;
+            }
+
+            .card-copy {
+                position: static;
+                width: auto;
+                height: auto;
+                margin: 0.15rem 0 0;
+                overflow: visible;
+                clip: auto;
+                white-space: normal;
+                color: var(--ink-faded);
+                font-weight: 300;
+                line-height: 1.5;
+                text-wrap: pretty;
             }
         }
 
-        @media (max-width: 1000px) {
-            .container {
-                padding: 1.15rem 0.9rem 2.75rem;
+        /* Too short to show a description without crowding the buttons */
+        @media (min-width: 901px) and (max-height: 640px), (min-width: 901px) and (max-width: 1200px) and (max-height: 740px) {
+            .rail.is-previewing .rail-info { opacity: 0; visibility: hidden; }
+            .rail.is-previewing .rail-links { opacity: 1; visibility: visible; }
+        }
+
+        @media (max-width: 900px) {
+            .work {
+                display: block;
             }
 
-            .page-header {
-                padding: 0.8rem 1rem 0.55rem;
-                gap: 0.2rem;
+            .rail {
+                position: static;
+                height: auto;
+                padding: 1.5rem 1rem 1rem;
             }
 
-            .page-header h1 {
-                font-size: 1.55rem;
+            .rail-brand {
+                flex-direction: row;
+                gap: 0.24em;
+                font-size: min(10.6vw, 3.5rem);
             }
 
-            .page-lede {
-                font-size: 0.86rem;
+            .rail-intro {
+                max-width: 34rem;
+                margin-top: 0.75rem;
             }
 
-            .favicon-list {
-                padding-left: 1rem;
-                padding-right: 1rem;
+            .rail-actions .btn {
+                min-height: 2.75rem;
+            }
+
+            .rail-info {
+                display: none;
+            }
+
+            .rail-foot {
+                margin-top: 0;
+                padding-top: 1rem;
+            }
+
+            .rail-links {
+                flex-flow: row wrap;
+                gap: 0.25rem 1.5rem;
+            }
+
+            .rail-links a {
+                display: block;
+                padding: 0.5rem 0;
+            }
+
+            .work-main {
+                padding: 0 1rem 1.5rem;
+            }
+
+            .filters {
+                margin: 0 -1rem;
+                padding: 0.5rem 1rem 0.75rem;
+                overflow-x: auto;
+                scrollbar-width: none;
+            }
+
+            .filter {
+                flex: none;
+                min-height: 2.75rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .is-filtering .card {
+                animation: none;
+            }
+
+            .card-shot,
+            .card-shot img,
+            .is-filtering .filters-dot {
+                transition: none;
+            }
+
+            .card:hover .card-shot img,
+            .card:focus-visible .card-shot img {
+                transform: none;
             }
         }
     </style>
     <script>
-        if (sessionStorage.getItem('projects-unlocked') === '1' && sessionStorage.getItem('projects-portfolio')) {
-            document.documentElement.classList.add('is-unlocked');
-        }
+        (function () {
+            const root = document.documentElement;
+            // The loader plays once per session. ?intro=1 replays it, ?intro=0 skips it.
+            const force = new URLSearchParams(location.search).get('intro');
+            const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!still && force !== '0' && (force === '1' || !sessionStorage.getItem('projects-intro-seen'))) {
+                sessionStorage.setItem('projects-intro-seen', '1');
+                root.setAttribute('data-intro', 'play');
+            }
+        })();
     </script>
 </head>
 <body>
     <div class="vellum-texture"></div>
     <div class="topography-bg"></div>
+    <div class="intro" aria-hidden="true"></div>
 
-    <div class="container">
-        <div class="page-topbar">
-            <a href="/" class="back-link">Back to Portfolio</a>
-            <a href="/" class="name-mark" data-name-mark data-name="DANIEL AREVALO" aria-label="Daniel Arevalo, home">DANIEL AREVALO</a>
-        </div>
-
-        <div class="projects-shell">
-            <div class="top-border"></div>
-            <header class="page-header">
-                <div class="page-header-titles">
-                    <p class="mono">Selected Work</p>
-                    <h1>Projects</h1>
-                </div>
-                <p class="page-lede">Live products I have designed and shipped. <br> Select a logo to view the screenshot and description.</p>
-            </header>
-
-            <div class="lock-panel" id="lockPanel">
-                <p class="mono">Restricted</p>
-                <h2>Enter access code</h2>
-                <form class="lock-form" id="lockForm">
-                    <label class="visually-hidden" for="projectPassword">Access code</label>
-                    <input type="password" id="projectPassword" name="password" autocomplete="current-password" required autofocus>
-                    <button type="submit">Unlock →</button>
-                    <p class="lock-error" id="lockError" hidden>That code is not on the list.</p>
-                </form>
+    <div class="work">
+        <header class="rail" id="rail">
+            <a href="/" class="rail-brand" aria-label="Daniel Arevalo, home" data-wire="text" data-wire-label="Name">
+                <span class="name-mark" data-name-mark data-name="DANIEL">DANIEL</span>
+                <span class="name-mark" data-name-mark data-name="AREVALO">AREVALO</span>
+            </a>
+            <p class="rail-intro" data-wire="text" data-wire-label="Intro">I’m a <strong>design engineer and product architect</strong>. These are live products I have designed and shipped.</p>
+            <div class="rail-actions" data-wire="text" data-wire-label="Actions">
+                <a class="btn" href="/">Portfolio</a>
+                <a class="btn btn--solid" href="mailto:danielfaeco@icloud.com">Get in touch →</a>
             </div>
+            <div class="rail-foot">
+                <ul class="rail-links" id="railLinks" data-wire="text" data-wire-label="Links">
+                    <li><a href="resume.html">Resume →</a></li>
+                    <li><a href="https://daeblog.vercel.app/">Blog →</a></li>
+                    <li><a href="https://x.com/danielfae" target="_blank" rel="noopener noreferrer">X/Twitter →</a></li>
+                </ul>
+                <!-- Mirrors the hovered card; screen readers get the same text from the card itself -->
+                <div class="rail-info" id="railInfo" aria-hidden="true">
+                    <p class="rail-info-copy"></p>
+                    <div class="rail-info-meta">
+                        <img class="rail-info-mark" alt="">
+                        <div>
+                            <p class="rail-info-name"></p>
+                            <p class="rail-info-url"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="work-main">
+            <h1 class="visually-hidden">Projects</h1>
 
             <div class="projects-content" id="projectsContent">
-            <div class="favicon-carousel" data-logo-carousel>
-            <button type="button" class="favicon-carousel__nudge favicon-carousel__nudge--prev" aria-label="Previous project marks"></button>
-            <button type="button" class="favicon-carousel__nudge favicon-carousel__nudge--next" aria-label="Next project marks"></button>
-            <ul class="favicon-list" aria-label="Project marks">
-                <li>
-                    <a class="favicon-card favicon-card--dark is-active" href="#aekora" aria-label="Ækora" aria-current="true">
-                        <img src="assets/projects/aekora.favicon.png" alt="">
-                    </a>
-                </li>
-                <li>
-                    <a class="favicon-card favicon-card--dark" href="#nis2chat" aria-label="NIS2 Chat">
-                        <img src="assets/projects/nis2chat.favicon.png" alt="">
-                    </a>
-                </li>
-                <li>
-                    <a class="favicon-card favicon-card--dark" href="#nis2intel" aria-label="NIS2INTEL">
-                        <img src="assets/projects/nis2intel.favicon.svg" alt="">
-                    </a>
-                </li>
-                <li>
-                    <a class="favicon-card favicon-card--dark" href="#biioroom" aria-label="BIIO Training Room">
-                        <img src="assets/projects/biioroom.favicon.png" alt="">
-                    </a>
-                </li>
-                <li>
-                    <a class="favicon-card favicon-card--dark" href="#biiofit" aria-label="BiiO Fit">
-                        <img src="assets/projects/biiofit.favicon.svg" alt="">
-                    </a>
-                </li>
-                <li>
-                    <a class="favicon-card favicon-card--dark" href="#ieva" aria-label="IEVA">
-                        <img src="assets/projects/ieva.favicon.png" alt="">
-                    </a>
-                </li>
-            </ul>
+                <div class="filters" id="filters" role="group" aria-label="Filter projects">
+                    <button type="button" class="filter" data-filter="all" aria-pressed="true" data-wire="text">All work</button>
+                    <button type="button" class="filter" data-filter="ai" aria-pressed="false" data-wire="text">AI Engineering</button>
+                    <button type="button" class="filter" data-filter="cybersecurity" aria-pressed="false" data-wire="text">Cybersecurity</button>
+                    <button type="button" class="filter" data-filter="design" aria-pressed="false" data-wire="text">Design Engineering</button>
+                    <span class="filters-dot" aria-hidden="true"></span>
+                </div>
+
+                <div class="grid" id="grid">
+                    <div class="grid-col">
+                        <a class="card" id="aekora" href="https://aekora.com/" target="_blank" rel="noopener noreferrer" data-tags="ai" data-url="aekora.com" data-mark="assets/projects/aekora.favicon.png" style="--ratio: 1440 / 920">
+                            <div class="card-frame" data-wire="media" data-wire-label="Ækora">
+                                <div class="card-shot">
+                                <img class="is-on" src="assets/projects/aekora.shot.jpg?v=2" alt="Above-the-fold screenshot of aekora.com" width="1440" height="920" fetchpriority="high">
+                                <img src="assets/projects/aekora.shot-documents.jpg" alt="Screenshot of the Ækora bulk document processing page" width="1424" height="910" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="card-caption">
+                                <span class="card-name">Ækora</span>
+                                <span class="card-tagline">AI systems for growth</span>
+                            </div>
+                            <p class="card-copy visually-hidden">AI systems for growth: bulk document processing with local models, AI positioning so brands get recommended in conversations, and branded presence inside ChatGPT.</p>
+                        </a>
+
+                        <a class="card" id="nis2chat" href="https://nis2.chat/" target="_blank" rel="noopener noreferrer" data-tags="cybersecurity" data-url="nis2.chat" data-mark="assets/projects/nis2chat.favicon.png" style="--ratio: 1024 / 920">
+                            <div class="card-frame" data-wire="media" data-wire-label="NIS2 Chat">
+                                <div class="card-shot">
+                                <img class="is-on" src="assets/projects/nis2chat.shot.jpg" alt="Above-the-fold screenshot of nis2.chat" width="1024" height="920" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="card-caption">
+                                <span class="card-name">NIS2 Chat</span>
+                                <span class="card-tagline">Jurisdiction-specific compliance assistant</span>
+                            </div>
+                            <p class="card-copy visually-hidden">A jurisdiction-specific NIS2 compliance assistant. Pick an EU member state and get guidance, gap analysis, and a prioritized roadmap grounded in how that country transposes the directive.</p>
+                        </a>
+
+                        <a class="card" id="atauri" href="https://atauri.ai/" target="_blank" rel="noopener noreferrer" data-tags="ai" data-url="atauri.ai" data-mark="assets/projects/atauri.favicon.svg" style="--ratio: 1440 / 820">
+                            <div class="card-frame" data-wire="media" data-wire-label="ATAURI">
+                                <div class="card-shot">
+                                <img class="is-on" src="assets/projects/atauri.shot.jpg" alt="Above-the-fold screenshot of atauri.ai" width="1440" height="820" loading="lazy">
+                                <img src="assets/projects/atauri.shot-research.jpg" alt="Screenshot of the ATAURI section on expertise between the documents" width="1440" height="820" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="card-caption">
+                                <span class="card-name">ATAURI</span>
+                                <span class="card-tagline">AI research for industrial knowledge</span>
+                            </div>
+                            <p class="card-copy visually-hidden">AI systems that capture, structure, and transfer the operational knowledge held by experienced people across industry and critical infrastructure, through reviewed knowledge maps and interactive learning.</p>
+                        </a>
+
+                        <a class="card" id="otto" href="https://ot-otto.com/" target="_blank" rel="noopener noreferrer" data-tags="design" data-url="ot-otto.com" data-mark="assets/projects/otto.favicon.svg" style="--ratio: 1440 / 900">
+                            <div class="card-frame" data-wire="media" data-wire-label="OTTO">
+                                <div class="card-shot">
+                                <img class="is-on" src="assets/projects/otto.shot.jpg" alt="Above-the-fold screenshot of ot-otto.com" width="1440" height="900" loading="lazy">
+                                <img src="assets/projects/otto.shot-oem.jpg" alt="Screenshot of the OTTO section for equipment makers" width="1440" height="900" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="card-caption">
+                                <span class="card-name">OTTO</span>
+                                <span class="card-tagline">Equipment handover training for OEMs</span>
+                            </div>
+                            <p class="card-copy visually-hidden">OTTO, by ATAURI, turns a senior engineer’s walkthrough into hands-on training that ships with the equipment. The expert corrects and approves every draft before any crew learns from it.</p>
+                        </a>
+
+                        <a class="card" id="nis2intel" href="https://nis2intel.com/" target="_blank" rel="noopener noreferrer" data-tags="cybersecurity" data-url="nis2intel.com" data-mark="assets/projects/nis2intel.favicon.svg" style="--ratio: 1024 / 677">
+                            <div class="card-frame" data-wire="media" data-wire-label="NIS2INTEL">
+                                <div class="card-shot">
+                                <img class="is-on" src="assets/projects/nis2intel.shot.jpg" alt="Above-the-fold screenshot of nis2intel.com" width="1024" height="677" loading="lazy">
+                                <img src="assets/projects/nis2intel.shot-tracker.jpg" alt="Screenshot of the NIS2INTEL EU transposition tracker" width="1024" height="817" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="card-caption">
+                                <span class="card-name">NIS2INTEL</span>
+                                <span class="card-tagline">Country-by-country transposition tracking</span>
+                            </div>
+                            <p class="card-copy visually-hidden">Country-by-country NIS2 transposition tracking. National law progress, deltas, and compliance risk across the EU in one operating view, with a direct path into NIS2 Chat.</p>
+                        </a>
+
+                        <a class="card" id="biioroom" href="https://biioroom.com/" target="_blank" rel="noopener noreferrer" data-tags="design" data-url="biioroom.com" data-mark="assets/projects/biioroom.favicon.png" style="--ratio: 1024 / 873">
+                            <div class="card-frame" data-wire="media" data-wire-label="BIIO Training Room">
+                                <div class="card-shot">
+                                <img class="is-on" src="assets/projects/biioroom.shot.jpg" alt="Above-the-fold screenshot of biioroom.com" width="1024" height="873" loading="lazy">
+                                <img src="assets/projects/biioroom.shot-paths.jpg" alt="Screenshot of the BIIO Training Room user or trainer path selection" width="1024" height="711" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="card-caption">
+                                <span class="card-name">BIIO Training Room</span>
+                                <span class="card-tagline">A private training room, by the hour</span>
+                            </div>
+                            <p class="card-copy visually-hidden">Web application for a private training room in Colombia that you rent by the hour — with friends, your own trainer, or a scheduled class. Strength, mobility, cardio, and functional work in a space that is yours for the hour.</p>
+                        </a>
+
+                        <a class="card" id="biiofit" href="https://biio.fit/" target="_blank" rel="noopener noreferrer" data-tags="design" data-url="biio.fit" data-mark="assets/projects/biiofit.favicon.svg" style="--ratio: 1024 / 719">
+                            <div class="card-frame" data-wire="media" data-wire-label="BiiO Fit">
+                                <div class="card-shot">
+                                <img class="is-on" src="assets/projects/biiofit.shot.jpg" alt="Above-the-fold screenshot of biio.fit" width="1024" height="719" loading="lazy">
+                                <img src="assets/projects/biiofit.shot-calendar.jpg" alt="Screenshot of the BiiO 90-day fitness and meal calendar" width="1024" height="851" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="card-caption">
+                                <span class="card-name">BiiO Fit</span>
+                                <span class="card-tagline">90-day training with a voice trainer</span>
+                            </div>
+                            <p class="card-copy visually-hidden">The BiiO fit method is a product with a calendar for training and nutrition, a 90-day workout program, and VITA, a Spanish-speaking voice trainer that guides each session and adjusts the next one from what you logged.</p>
+                        </a>
+
+                        <a class="card" id="ieva" href="https://ieva.pro/" target="_blank" rel="noopener noreferrer" data-tags="ai" data-url="ieva.pro" data-mark="assets/projects/ieva.favicon.png" style="--ratio: 1440 / 900">
+                            <div class="card-frame" data-wire="media" data-wire-label="IEVA">
+                                <div class="card-shot">
+                                <img class="is-on" src="assets/projects/ieva.shot.jpg" alt="Above-the-fold screenshot of ieva.pro" width="1440" height="900" loading="lazy">
+                                <img src="assets/projects/ieva.shot-how.jpg" alt="Screenshot of the IEVA how it works page" width="1440" height="900" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="card-caption">
+                                <span class="card-name">IEVA</span>
+                                <span class="card-tagline">Integrated Executive Virtual Assistant</span>
+                            </div>
+                            <p class="card-copy visually-hidden">IEVA — Integrated Executive Virtual Assistant, by Ækora. One governed layer across inboxes, calendars, documents, and meetings that remembers context, delegates to specialist agents, and keeps consequential action under human oversight.</p>
+                        </a>
+                    </div>
+                    <div class="grid-col"></div>
+                </div>
+
+                <footer class="work-footer">
+                    <div>© 2026 Daniel Arevalo</div>
+                    <div>Design Engineer &amp; Product Architect</div>
+                </footer>
             </div>
-
-            <div class="project-stack">
-                <article class="project-block is-active" id="aekora">
-                    <a class="project-shot" href="https://aekora.com/" target="_blank" rel="noopener noreferrer">
-                        <img src="assets/projects/aekora.shot.jpg" alt="Above-the-fold screenshot of aekora.com" width="1024" height="654" fetchpriority="high">
-                    </a>
-                    <div class="project-meta">
-                        <img src="assets/projects/aekora.favicon.png" alt="">
-                        <a class="project-link" href="https://aekora.com/" target="_blank" rel="noopener noreferrer">aekora.com →</a>
-                    </div>
-                    <p class="project-copy">AI systems for growth: bulk document processing with local models, AI positioning so brands get recommended in conversations, and branded presence inside ChatGPT.</p>
-                </article>
-
-                <article class="project-block" id="nis2chat">
-                    <a class="project-shot" href="https://nis2.chat/" target="_blank" rel="noopener noreferrer">
-                        <img src="assets/projects/nis2chat.shot.jpg" alt="Above-the-fold screenshot of nis2.chat" width="1024" height="920" loading="lazy">
-                    </a>
-                    <div class="project-meta">
-                        <img src="assets/projects/nis2chat.favicon.png" alt="">
-                        <a class="project-link" href="https://nis2.chat/" target="_blank" rel="noopener noreferrer">nis2.chat →</a>
-                    </div>
-                    <p class="project-copy">A jurisdiction-specific NIS2 compliance assistant. Pick an EU member state and get guidance, gap analysis, and a prioritized roadmap grounded in how that country transposes the directive.</p>
-                </article>
-
-                <article class="project-block" id="nis2intel">
-                    <a class="project-shot project-shot--cycle" href="https://nis2intel.com/" target="_blank" rel="noopener noreferrer">
-                        <img class="is-on" src="assets/projects/nis2intel.shot.jpg" alt="Above-the-fold screenshot of nis2intel.com" width="1024" height="677" loading="lazy">
-                        <img src="assets/projects/nis2intel.shot-tracker.jpg" alt="Screenshot of the NIS2INTEL EU transposition tracker" width="1024" height="817" loading="lazy">
-                    </a>
-                    <div class="project-meta">
-                        <img src="assets/projects/nis2intel.favicon.svg" alt="">
-                        <a class="project-link" href="https://nis2intel.com/" target="_blank" rel="noopener noreferrer">nis2intel.com →</a>
-                    </div>
-                    <p class="project-copy">Country-by-country NIS2 transposition tracking. National law progress, deltas, and compliance risk across the EU in one operating view, with a direct path into NIS2 Chat.</p>
-                </article>
-
-                <article class="project-block" id="biioroom">
-                    <a class="project-shot project-shot--cycle" href="https://biioroom.com/" target="_blank" rel="noopener noreferrer">
-                        <img class="is-on" src="assets/projects/biioroom.shot.jpg" alt="Above-the-fold screenshot of biioroom.com" width="1024" height="873" loading="lazy">
-                        <img src="assets/projects/biioroom.shot-paths.jpg" alt="Screenshot of the BIIO Training Room user or trainer path selection" width="1024" height="711" loading="lazy">
-                    </a>
-                    <div class="project-meta">
-                        <img src="assets/projects/biioroom.favicon.png" alt="">
-                        <a class="project-link" href="https://biioroom.com/" target="_blank" rel="noopener noreferrer">biioroom.com →</a>
-                    </div>
-                    <p class="project-copy">Web application for a private training room in Colombia that you rent by the hour — with friends, your own trainer, or a scheduled class. Strength, mobility, cardio, and functional work in a space that is yours for the hour.</p>
-                </article>
-
-                <article class="project-block" id="biiofit">
-                    <a class="project-shot project-shot--cycle" href="https://biio.fit/" target="_blank" rel="noopener noreferrer">
-                        <img class="is-on" src="assets/projects/biiofit.shot.jpg" alt="Above-the-fold screenshot of biio.fit" width="1024" height="719" loading="lazy">
-                        <img src="assets/projects/biiofit.shot-calendar.jpg" alt="Screenshot of the BiiO 90-day fitness and meal calendar" width="1024" height="851" loading="lazy">
-                    </a>
-                    <div class="project-meta">
-                        <img src="assets/projects/biiofit.favicon.svg" alt="">
-                        <a class="project-link" href="https://biio.fit/" target="_blank" rel="noopener noreferrer">biio.fit →</a>
-                    </div>
-                    <p class="project-copy">The BiiO fit method is a proudct with a calendar for training and nutrition, a 90-day workout program, and VITA, a Spanish-speaking voice trainer that guides each session and adjusts the next one from what you logged.</p>
-                </article>
-
-                <article class="project-block" id="ieva">
-                    <a class="project-shot" href="https://ieva.pro/" target="_blank" rel="noopener noreferrer">
-                        <img src="assets/projects/ieva.shot.jpg" alt="Above-the-fold screenshot of ieva.pro" width="1440" height="900" loading="lazy">
-                    </a>
-                    <div class="project-meta">
-                        <img src="assets/projects/ieva.favicon.png" alt="">
-                        <a class="project-link" href="https://ieva.pro/" target="_blank" rel="noopener noreferrer">ieva.pro →</a>
-                    </div>
-                    <p class="project-copy">IEVA — Integrated Executive Virtual Assistant, by Ækora. One governed layer across inboxes, calendars, documents, and meetings that remembers context, delegates to specialist agents, and keeps consequential action under human oversight.</p>
-                </article>
-            </div>
-            </div>
-        </div>
-
-        <footer>
-            <div>© 2026 Daniel Arevalo</div>
-            <div>Design Engineer &amp; Product Architect</div>
-        </footer>
+        </main>
     </div>
 
+    <script src="page-intro.js"></script>
     <script>
         (function () {
-            // Access codes map to a portfolio view. Halliburton hides BiiO projects.
-            const PORTFOLIOS = {
-                AlphaSense: { exclude: [] },
-                AIPortfolio: { exclude: [] },
-                Halliburton: { exclude: ['biioroom', 'biiofit'] },
-            };
+            const CYCLE_MS = 5000;
 
-            const storageKey = 'projects-unlocked';
-            const portfolioKey = 'projects-portfolio';
-            const form = document.getElementById('lockForm');
-            const input = document.getElementById('projectPassword');
-            const error = document.getElementById('lockError');
+            const rail = document.getElementById('rail');
+            const info = document.getElementById('railInfo');
+            const content = document.getElementById('projectsContent');
+            const filters = document.getElementById('filters');
+            const filterButtons = [...filters.querySelectorAll('.filter')];
+            const dot = filters.querySelector('.filters-dot');
+            const columns = [...document.querySelectorAll('.grid-col')];
+            const allCards = [...document.querySelectorAll('.card')];
+            const oneColumn = window.matchMedia('(max-width: 720px)');
+            const canHover = window.matchMedia('(hover: hover)');
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-            let cards = [];
-            let blocks = [];
-            let ids = new Set();
-            let projectsReady = false;
+            let activeFilter = 'all';
 
-            function getPortfolioConfig(code) {
-                return Object.prototype.hasOwnProperty.call(PORTFOLIOS, code) ? PORTFOLIOS[code] : null;
+            function matches(card, filter) {
+                return filter === 'all' || card.dataset.tags.split(' ').includes(filter);
             }
 
-            function refreshCollections() {
-                cards = [...document.querySelectorAll('.favicon-card')].filter((card) => {
-                    const item = card.closest('li');
-                    return !item || !item.hidden;
-                });
-                blocks = [...document.querySelectorAll('.project-block')].filter((block) => !block.hidden);
-                ids = new Set(blocks.map((block) => block.id));
-            }
-
-            function applyPortfolioFilter(excludeIds) {
-                const exclude = new Set(excludeIds || []);
-                document.querySelectorAll('.favicon-card').forEach((card) => {
-                    const id = (card.getAttribute('href') || '').slice(1);
-                    const item = card.closest('li');
-                    if (item) item.hidden = exclude.has(id);
-                });
-                document.querySelectorAll('.project-block').forEach((block) => {
-                    const hidden = exclude.has(block.id);
-                    block.hidden = hidden;
-                    if (hidden) {
-                        block.classList.remove('is-active');
-                    }
-                });
-                refreshCollections();
-            }
-
-            function unlock(code) {
-                const config = getPortfolioConfig(code);
-                if (!config) return false;
-
-                document.documentElement.classList.add('is-unlocked');
-                sessionStorage.setItem(storageKey, '1');
-                sessionStorage.setItem(portfolioKey, code);
-                applyPortfolioFilter(config.exclude);
-                if (error) error.hidden = true;
-                if (input) input.value = '';
-
-                if (projectsReady && blocks.length) {
-                    const activeId = idFromHash();
-                    setActive(activeId, { alignLogo: true });
-                    syncHash(activeId);
-                }
-                return true;
-            }
-
-            function isAllowed(value) {
-                return Boolean(getPortfolioConfig(value.trim()));
-            }
-
-            const savedCode = sessionStorage.getItem(portfolioKey);
-            if (sessionStorage.getItem(storageKey) === '1' && savedCode && getPortfolioConfig(savedCode)) {
-                unlock(savedCode);
-            } else {
-                sessionStorage.removeItem(storageKey);
-                sessionStorage.removeItem(portfolioKey);
-                refreshCollections();
-            }
-
-            if (form && input) {
-                form.addEventListener('submit', (event) => {
-                    event.preventDefault();
-                    const code = input.value.trim();
-                    if (isAllowed(code) && unlock(code)) {
-                        return;
-                    }
-                    if (error) error.hidden = false;
-                    input.select();
+            // Each card goes to the shorter column, so reading order survives in both layouts
+            function layout() {
+                const heights = oneColumn.matches ? [0] : [0, 0];
+                columns[1].hidden = oneColumn.matches;
+                allCards.forEach((card) => {
+                    card.hidden = !matches(card, activeFilter);
+                    const target = heights.indexOf(Math.min(...heights));
+                    columns[target].appendChild(card);
+                    if (card.hidden) return;
+                    const [w, h] = card.style.getPropertyValue('--ratio').split('/').map(Number);
+                    heights[target] += h / w;
                 });
             }
 
-            if (!cards.length || !blocks.length) return;
-            const logoCarousel = document.querySelector('[data-logo-carousel]');
-            const logoList = document.querySelector('.favicon-list');
-            const mobileQuery = window.matchMedia('(max-width: 1024px)');
-            const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-            function isMobileLayout() {
-                return mobileQuery.matches;
+            function moveDot() {
+                const button = filterButtons.find((item) => item.dataset.filter === activeFilter);
+                dot.style.transform = 'translateX(' + (button.offsetLeft + button.offsetWidth + 8) + 'px)';
             }
 
-            const logoMotion = (function setupLogoCarousel() {
-                const prev = logoCarousel && logoCarousel.querySelector('.favicon-carousel__nudge--prev');
-                const next = logoCarousel && logoCarousel.querySelector('.favicon-carousel__nudge--next');
-                let offset = 0;
-                let direction = 1;
-                let steer = 0;
-                let dragging = false;
-                let dragMoved = false;
-                let dragStartX = 0;
-                let dragStartOffset = 0;
-                let lastTime = 0;
-                let frame = 0;
+            function setFilter(filter) {
+                activeFilter = filter;
+                filterButtons.forEach((button) => {
+                    button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
+                });
+                hideInfo();
+                layout();
+                moveDot();
+            }
 
-                function maxOffset() {
-                    if (!logoCarousel || !logoList) return 0;
-                    return Math.max(0, logoList.scrollWidth - logoCarousel.clientWidth);
-                }
+            function showInfo(card) {
+                info.querySelector('.rail-info-copy').textContent = card.querySelector('.card-copy').textContent;
+                info.querySelector('.rail-info-mark').src = card.dataset.mark;
+                info.querySelector('.rail-info-name').textContent = card.querySelector('.card-name').textContent;
+                info.querySelector('.rail-info-url').textContent = card.dataset.url;
+                rail.classList.add('is-previewing');
+            }
 
-                function apply() {
-                    const max = maxOffset();
-                    offset = Math.min(max, Math.max(0, offset));
-                    if (!logoList) return;
-                    logoList.style.transform = isMobileLayout() && offset
-                        ? 'translate3d(' + (-offset) + 'px,0,0)'
-                        : isMobileLayout()
-                            ? 'translate3d(0,0,0)'
-                            : '';
-                }
+            function hideInfo() {
+                rail.classList.remove('is-previewing');
+            }
 
-                function tileStep() {
-                    const item = logoList && logoList.querySelector('li');
-                    if (!item) return 155;
-                    const styles = window.getComputedStyle(logoList);
-                    const gap = parseFloat(styles.columnGap || styles.gap) || 12;
-                    return item.getBoundingClientRect().width + gap;
-                }
+            function scrollToHash() {
+                const card = allCards.find((item) => '#' + item.id === location.hash);
+                if (!card) return;
+                if (card.hidden) setFilter('all');
+                card.scrollIntoView({ behavior: 'instant', block: 'start' });
+            }
 
-                function stepBy(deltaTiles) {
-                    offset += deltaTiles * tileStep();
-                    direction = deltaTiles >= 0 ? 1 : -1;
-                    apply();
-                }
-
-                function alignTo(id) {
-                    if (!logoList || !isMobileLayout()) return;
-                    const card = cards.find((item) => item.getAttribute('href') === '#' + id);
-                    const item = card && card.closest('li');
-                    if (!item) return;
-                    offset = item.offsetLeft - (logoCarousel.clientWidth - item.offsetWidth) / 2;
-                    apply();
-                }
-
-                function tick(now) {
-                    frame = window.requestAnimationFrame(tick);
-                    if (!isMobileLayout()) {
-                        lastTime = now;
-                        return;
-                    }
-                    const dt = Math.min(32, now - lastTime || 16);
-                    lastTime = now;
-                    const max = maxOffset();
-                    if (max <= 0 || dragging) {
-                        apply();
-                        return;
-                    }
-
-                    let speed = reduceMotionQuery.matches ? 0 : 16;
-                    if (steer !== 0) {
-                        speed = 120;
-                        direction = steer;
-                    }
-                    if (!speed) return;
-
-                    offset += direction * speed * dt / 1000;
-                    if (offset >= max) {
-                        offset = max;
-                        direction = -1;
-                    } else if (offset <= 0) {
-                        offset = 0;
-                        direction = 1;
-                    }
-                    apply();
-                }
-
-                function bindNudge(button, dir) {
-                    if (!button) return;
-                    button.addEventListener('pointerenter', () => { steer = dir; });
-                    button.addEventListener('pointerleave', () => { steer = 0; });
-                    button.addEventListener('click', (event) => {
-                        event.preventDefault();
-                        stepBy(dir);
-                    });
-                }
-
-                if (logoCarousel && logoList) {
-                    bindNudge(prev, -1);
-                    bindNudge(next, 1);
-
-                    logoCarousel.addEventListener('pointerdown', (event) => {
-                        if (!isMobileLayout() || event.target.closest('.favicon-carousel__nudge')) return;
-                        dragging = true;
-                        dragMoved = false;
-                        dragStartX = event.clientX;
-                        dragStartOffset = offset;
-                        logoCarousel.setPointerCapture(event.pointerId);
-                    });
-
-                    logoCarousel.addEventListener('pointermove', (event) => {
-                        if (!dragging) return;
-                        const delta = dragStartX - event.clientX;
-                        if (Math.abs(delta) > 6) dragMoved = true;
-                        offset = dragStartOffset + delta;
-                        apply();
-                    });
-
-                    const endDrag = () => { dragging = false; };
-                    logoCarousel.addEventListener('pointerup', endDrag);
-                    logoCarousel.addEventListener('pointercancel', endDrag);
-
-                    window.addEventListener('resize', apply);
-                    mobileQuery.addEventListener('change', () => {
-                        if (!isMobileLayout()) {
-                            offset = 0;
-                            logoList.style.transform = '';
-                        }
-                        apply();
-                    });
-
-                    frame = window.requestAnimationFrame(tick);
-                }
-
-                return { alignTo, consumedClick: () => dragMoved };
-            }());
-
-            const cycles = new Map();
-            document.querySelectorAll('.project-shot--cycle').forEach((root) => {
-                const block = root.closest('.project-block');
-                if (!block) return;
-                cycles.set(block.id, {
-                    frames: [...root.querySelectorAll('img')],
-                    timer: null,
-                    index: 0,
+            filterButtons.forEach((button) => {
+                button.addEventListener('click', () => {
+                    content.classList.add('is-filtering');
+                    setFilter(button.dataset.filter);
                 });
             });
 
-            function stopShotCycle(cycle) {
-                if (cycle.timer) {
-                    clearInterval(cycle.timer);
-                    cycle.timer = null;
-                }
+            function showShot(card, index) {
+                const shots = [...card.querySelectorAll('.card-shot img')];
+                const shot = shots[index];
+                if (!shot || !shot.complete || !shot.naturalWidth) return;
+                shots.forEach((item) => item.classList.toggle('is-on', item === shot));
             }
 
-            function showCycleFrame(cycle, index) {
-                cycle.index = index;
-                cycle.frames.forEach((frame, frameIndex) => {
-                    frame.classList.toggle('is-on', frameIndex === index);
+            // Hover or keyboard focus describes the project in the rail and turns to its second screenshot
+            function preview(card) {
+                showInfo(card);
+                showShot(card, 1);
+            }
+
+            function endPreview(card) {
+                hideInfo();
+                showShot(card, 0);
+            }
+
+            allCards.forEach((card) => {
+                card.addEventListener('mouseenter', () => {
+                    if (canHover.matches) preview(card);
                 });
-            }
-
-            function startShotCycle(cycle) {
-                if (!cycle.frames.length) return;
-                stopShotCycle(cycle);
-                showCycleFrame(cycle, 0);
-                cycle.timer = setInterval(() => {
-                    showCycleFrame(cycle, (cycle.index + 1) % cycle.frames.length);
-                }, 5000);
-            }
-
-            function stopAllShotCycles() {
-                cycles.forEach((cycle) => {
-                    stopShotCycle(cycle);
-                    showCycleFrame(cycle, 0);
+                card.addEventListener('mouseleave', () => endPreview(card));
+                card.addEventListener('focus', () => {
+                    if (card.matches(':focus-visible')) preview(card);
                 });
-            }
-
-            function setActive(id, options = {}) {
-                const mobile = isMobileLayout();
-                cards.forEach((card) => {
-                    const isActive = card.getAttribute('href') === '#' + id;
-                    card.classList.toggle('is-active', isActive);
-                    if (isActive) {
-                        card.setAttribute('aria-current', 'true');
-                    } else {
-                        card.removeAttribute('aria-current');
-                    }
-                });
-                blocks.forEach((block) => block.classList.toggle('is-active', block.id === id));
-
-                if (mobile) {
-                    stopAllShotCycles();
-                    if (options.alignLogo) logoMotion.alignTo(id);
-                    if (options.scrollToBlock) {
-                        const target = document.getElementById(id);
-                        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }
-                    return;
-                }
-
-                cycles.forEach((cycle, cycleId) => {
-                    if (cycleId === id) {
-                        startShotCycle(cycle);
-                    } else {
-                        stopShotCycle(cycle);
-                        showCycleFrame(cycle, 0);
-                    }
-                });
-            }
-
-            function idFromHash() {
-                const id = location.hash.replace('#', '');
-                return ids.has(id) ? id : blocks[0].id;
-            }
-
-            function syncHash(id) {
-                if (location.hash !== '#' + id) {
-                    history.replaceState(null, '', '#' + id);
-                }
-            }
-
-            setActive(idFromHash(), { alignLogo: true });
-            projectsReady = true;
-
-            const observer = new IntersectionObserver((entries) => {
-                if (!isMobileLayout()) return;
-                const visible = entries
-                    .filter((entry) => entry.isIntersecting)
-                    .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-                if (!visible) return;
-                setActive(visible.target.id);
-                syncHash(visible.target.id);
-            }, { rootMargin: '-25% 0px -55% 0px', threshold: [0.15, 0.4, 0.7] });
-
-            blocks.forEach((block) => observer.observe(block));
-
-            window.addEventListener('hashchange', () => {
-                setActive(idFromHash(), { alignLogo: true, scrollToBlock: isMobileLayout() });
+                card.addEventListener('blur', () => endPreview(card));
             });
 
-            mobileQuery.addEventListener('change', () => {
-                setActive(idFromHash(), { alignLogo: true });
-            });
+            // Touch screens have no hover, so there the screenshots alternate on a timer
+            let turn = 0;
+            setInterval(() => {
+                if (canHover.matches || reduceMotion.matches || document.hidden) return;
+                turn = 1 - turn;
+                allCards.forEach((card) => showShot(card, turn));
+            }, CYCLE_MS);
 
-            cards.forEach((card) => {
-                card.addEventListener('click', (event) => {
-                    event.preventDefault();
-                    if (logoMotion.consumedClick()) return;
-                    const id = card.getAttribute('href').slice(1);
-                    setActive(id, { alignLogo: true, scrollToBlock: isMobileLayout() });
-                    syncHash(id);
-                });
+            oneColumn.addEventListener('change', () => {
+                content.classList.remove('is-filtering');
+                layout();
             });
+            window.addEventListener('resize', moveDot);
+            window.addEventListener('hashchange', scrollToHash);
+            if (document.fonts) document.fonts.ready.then(moveDot);
+
+            setFilter('all');
+            scrollToHash();
+            if (document.documentElement.dataset.intro === 'play') window.PageIntro.play();
         })();
     </script>
     <script src="name-mark.js"></script>
