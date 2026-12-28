@@ -34,7 +34,7 @@ Pick this file up and work through the checklist below. Check items off as they'
 
 ## Phase 4 — sitemap.xml
 
-- [x] Add `/sitemap.xml` at the repo root listing `/` (priority `1.0`) and `/resume.html` (priority `0.7`) — `projects.html` deliberately left out: it sits behind a password panel
+- [x] Add `/sitemap.xml` at the repo root listing `/` (priority `1.0`) and `/resume.html` (priority `0.7`) — `projects.html` was first left out because of its password panel; added (priority `0.8`) on 2026-12-28 after the panel was removed
 - [x] Reference the sitemap from `robots.txt` (done together with Phase 3 item above)
 - [ ] After deploy, submit the sitemap to Google Search Console and Bing Webmaster Tools
 
@@ -70,7 +70,7 @@ GitHub Pages serves this site from **`claude/main`**, not `main` (local `main` i
 - Meta, canonical, OG and Twitter tags, and `assets/og-image.jpg` already exist on all three pages.
 - Added `robots.txt` and `sitemap.xml`. Replaced `href="index.html"` with `href="/"` in `resume.html` and `projects.html` (GitHub Pages cannot 301 `/index.html`, so stop linking to the duplicate).
 - Blog links still point at `daeblog.vercel.app` (11 in `index.html`). Switch them to `https://blog.danielfae.com` only after that domain resolves and serves the blog.
-- `projects.html` uses a client-side password panel; the project copy is still present in the HTML source, so crawlers and anyone viewing source can read it. It is not a privacy control.
+- `projects.html` no longer has a password panel (removed 2026-12-28). The page is public and listed in `sitemap.xml`.
 - Added `404.html` (noindex, root-relative asset URLs so it works at any missing path depth, not in the sitemap).
 - "How I Work" card titles changed from `<h4>` to `<h3>`; outline is now h1 → h2 → h3 with no skips.
 - Hero performance: `hero-ar.js` is now a small loader. A static poster (`assets/hero-poster.webp`, 2400×1000, plus `hero-poster-1200.webp`), rendered from the scene's own first frame, paints immediately. `hero-scene.js` (the former `hero-ar.js`) and `three` are dynamically imported after `load` + idle, then the canvas fades in over the poster. Under `prefers-reduced-motion: reduce` or `navigator.hardwareConcurrency < 4` three is never fetched and the poster stays as the hero. Local check: LCP is the `IMG.hero-poster` at 390px wide and the `<h1>` name on desktop (Chrome ignores the mostly-transparent full-width poster there); in both cases LCP no longer waits on three.js. To regenerate the poster after changing the scene, re-render its first frame at 2400×1000.
